@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOUBLE DUTY — One Word, Two Meanings</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="app">
+  <!-- ============ Start screen: title + how to play ============ -->
+  <section id="screen-menu" class="screen">
+    <p class="kicker">A WORD GAME ABOUT DOUBLE LIVES</p>
+    <h1>DOUBLE<br>DUTY</h1>
+    <p class="tagline">One word. Two clues. Both must fit.</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>Every round shows <strong>two clues</strong> that look unrelated.</li>
+        <li>Type the <strong>one word</strong> that fits <em>both</em> of them — e.g. a place that keeps money <em>and</em> the edge of a river is <strong>BANK</strong>.</li>
+        <li>You have <strong>30 seconds</strong> and <strong>3 tries</strong> per round. A wrong guess reveals a free letter.</li>
+        <li>Fast answers and <strong>streaks</strong> multiply your points: 3 in a row pays ×1.5, 5 in a row pays ×2.</li>
+        <li>Stuck? A <strong>hint</strong> reveals a letter for 25 points.</li>
+        <li><strong>10 rounds</strong>, easy → medium → hard. Beat your best score!</li>
+      </ol>
+      <div class="example">
+        <div class="clue-card"><span class="clue-label">Clue 1</span><span class="clue-text">Where you keep your money</span></div>
+        <div class="clue-card"><span class="clue-label">Clue 2</span><span class="clue-text">The grassy edge of a river</span></div>
+        <p class="example-answer">Answer: <strong>B A N K</strong></p>
+      </div>
+    </div>
+
+    <button id="btn-start" class="big-btn">▶&nbsp; Start game</button>
+    <p id="best-line" class="best-line"></p>
+    <p class="foot">60 hand-written words · no network · keyboard: type your guess + Enter</p>
+  </section>
+
+  <!-- ============ Play screen ============ -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-item"><span class="hud-label">Round</span><span id="hud-round" class="hud-value">1 / 10</span></div>
+      <div class="hud-item"><span class="hud-label">Difficulty</span><span id="hud-diff" class="hud-value">Easy</span></div>
+      <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">Streak</span><span id="hud-streak" class="hud-value">🔥 0</span></div>
+      <div class="hud-item"><span class="hud-label">Best</span><span id="hud-best" class="hud-value">0</span></div>
+    </header>
+
+    <div class="timer-wrap" title="Time left this round">
+      <div id="timer-bar" class="timer-bar"></div>
+      <span id="timer-text" class="timer-text">30s</span>
+    </div>
+
+    <div class="clues">
+      <div class="clue-card"><span class="clue-label">Clue 1</span><span id="clue-1" class="clue-text"></span></div>
+      <div class="clue-card"><span class="clue-label">Clue 2</span><span id="clue-2" class="clue-text"></span></div>
+    </div>
+
+    <p id="pattern" class="pattern" aria-label="Letters revealed so far"></p>
+    <p id="attempts" class="attempts"></p>
+
+    <form id="guess-form" autocomplete="off">
+      <input id="guess-input" type="text" placeholder="Type the word that fits both…" maxlength="12" autofocus>
+      <button id="btn-guess" type="submit" class="big-btn">Guess</button>
+    </form>
+
+    <div class="play-row">
+      <button id="btn-hint" class="small-btn" type="button">💡 Hint (−25 pts)</button>
+      <button id="btn-howto" class="small-btn" type="button">? How to play</button>
+      <button id="btn-mute" class="small-btn" type="button">🔊 Sound on</button>
+    </div>
+
+    <p id="feedback" class="feedback" role="status"></p>
+    <ul id="wrong-list" class="wrong-list"></ul>
+  </section>
+
+  <!-- ============ Round result ============ -->
+  <section id="screen-round-end" class="screen" hidden>
+    <h2 id="round-end-title" class="end-title"></h2>
+    <p id="round-end-word" class="end-word"></p>
+    <p id="round-end-why" class="end-why"></p>
+    <p id="round-end-points" class="end-points"></p>
+    <button id="btn-next" class="big-btn">Next round →</button>
+  </section>
+
+  <!-- ============ Game over ============ -->
+  <section id="screen-over" class="screen" hidden>
+    <p class="kicker">GAME OVER</p>
+    <h1 id="final-score" class="final-score">0</h1>
+    <p class="tagline">points</p>
+    <p id="final-stats" class="final-stats"></p>
+    <p id="final-best" class="best-line"></p>
+    <button id="btn-again" class="big-btn">↻&nbsp; Play again</button>
+    <p class="foot">Tip: streaks are where the big points live — 5 correct in a row doubles every round after.</p>
+  </section>
+
+  <!-- ============ How-to overlay (usable mid-game) ============ -->
+  <div id="howto-overlay" class="overlay" hidden>
+    <div class="overlay-card">
+      <h2>How to play</h2>
+      <p>Two clues, one word. The word must fit <strong>both</strong> clues — that is the whole trick.</p>
+      <p>30 seconds, 3 tries per round. Wrong guesses reveal a free letter. Streaks of 3+ multiply points.</p>
+      <button id="btn-close-howto" class="big-btn">Got it</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
